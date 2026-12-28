@@ -417,7 +417,7 @@ const BLOCKS = {
   goals: {
     tab: 'Goals', noun: 'Goal', organizer: true, rowRender: r => goalHTML(r),
     fields: [
-      { k: 'Project', label: 'Project', req: true, full: true, ph: 'RCC Scholarship' },
+      { k: 'Project', label: 'Project', req: true, full: true, ph: 'Valerie Comrie Embodiment Scholarship' },
       { k: 'Goal', label: 'Goal Amount', req: true, ph: '$500' }
     ],
     cols: [{ k: 'Project', w: '1fr', primary: true }]
@@ -425,7 +425,7 @@ const BLOCKS = {
   donations: {
     tab: 'Donations', noun: 'Donation', own: 'Soror', organizerToo: true,
     fields: [
-      { k: 'Project', label: 'For', type: 'suggest', req: true, ph: 'RCC Scholarship, nursing home toiletries…' },
+      { k: 'Project', label: 'For', type: 'suggest', req: true, ph: 'Valerie Comrie Embodiment Scholarship, nursing home toiletries…' },
       { k: 'Kind', label: 'Money or Items', type: 'select', options: ['Money', 'Items'], req: true },
       { k: 'Amount', label: 'Amount', ph: '$50' },
       { k: 'Items', label: 'Items', ph: '20 toothbrushes' },
@@ -1409,7 +1409,7 @@ async function switchYear(y) {
   try { await loadYear(y); window.scrollTo({ top: 0 }); } catch (err) { handleErr(err, 'Couldn’t load ' + y); }
 }
 async function newYear(y) {
-  if (!confirm(`Start planning Deltaversary ${y}? A Deltaversary Secret Soror exchange, games night, the RCC scholarship with its $500 goal and a service project will be added as starting points.`)) return;
+  if (!confirm(`Start planning Deltaversary ${y}? A Deltaversary Secret Soror exchange, games night, the Valerie Comrie Embodiment Scholarship with its $500 goal and a service project will be added as starting points.`)) return;
   state.edits = {};
   $('#main').innerHTML = '<div class="loading">Setting up ' + esc(y) + '…</div>';
   try { const j = await api({ action: 'newYear', year: y }); applyLoad(j); render(); }
