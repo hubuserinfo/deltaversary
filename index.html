@@ -358,7 +358,7 @@
    ========================================================= */
 const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbx8kwDL-fy4cKsg62GLgaZPH0vKfRi6c5SlS2qDbQcfunxlzkPCmvdb4V4QioAyVdSF/exec',
-  ORGANIZER: 'Stacey',          // the soror who manages the essentials
+  ORGANIZER: 'Stacey',          // the  who manages the essentials
   LINE_NAME: '4x4 Perfect Timing',
   CHAPTER: 'Lumberton Alumnae Chapter',
   LINE_SEASON: 'Spring 2022'
@@ -369,11 +369,11 @@ const DAY_TYPES = ['Activity', 'Dining', 'Service', 'Celebration', 'Travel', 'Fr
 const STATUS = ['Idea', 'Planned', 'Booked', 'Done', 'Skipped'];
 const RSVP = ['Attending', 'Maybe', 'Not Attending'];
 const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2X', '3X', '4X'];
-const MODES = ['Car', 'Flight', 'Train', 'Bus', 'Riding With a Soror', 'Other'];
+const MODES = ['Car', 'Flight', 'Train', 'Bus', 'Riding With a ', 'Other'];
 
 // Who can change what:
 //   open      – anyone (the default)          organizer – only the organizer (Stacey)
-//   own       – only the soror the row is for  readOnly  – nobody on the page (edit in the Sheet)
+//   own       – only the  the row is for  readOnly  – nobody on the page (edit in the Sheet)
 const BLOCKS = {
   itinerary: {
     tab: 'Itinerary', noun: 'Event', groupBy: 'Day', sort: ['Day', 'Time'],
@@ -423,16 +423,16 @@ const BLOCKS = {
     cols: [{ k: 'Project', w: '1fr', primary: true }]
   },
   donations: {
-    tab: 'Donations', noun: 'Donation', own: 'Soror', organizerToo: true,
+    tab: 'Donations', noun: 'Donation', own: '', organizerToo: true,
     fields: [
       { k: 'Project', label: 'For', type: 'suggest', req: true, ph: 'RCC Scholarship, nursing home toiletries…' },
       { k: 'Kind', label: 'Money or Items', type: 'select', options: ['Money', 'Items'], req: true },
       { k: 'Amount', label: 'Amount', ph: '$50' },
       { k: 'Items', label: 'Items', ph: '20 toothbrushes' },
-      { k: 'Soror', label: 'Soror', type: 'soror', organizerOnly: true },
+      { k: '', label: '', type: '', organizerOnly: true },
       { k: 'Notes', label: 'Notes', full: true }
     ],
-    cols: [{ k: 'Soror', w: '1.1fr', primary: true, meta: ['Notes'] }, { k: 'Project', w: '1.6fr', label: 'For' },
+    cols: [{ k: '', w: '1.1fr', primary: true, meta: ['Notes'] }, { k: 'Project', w: '1.6fr', label: 'For' },
       { k: 'Gift', w: '1.4fr', label: 'Gift', render: r => esc(r.Kind === 'Money' || (!r.Items && r.Amount) ? fmtMoney(money(r.Amount)) : r.Items) }]
   },
   bring: {
@@ -440,9 +440,9 @@ const BLOCKS = {
     fields: [
       { k: 'Item', label: 'Item', req: true },
       { k: 'Purpose', label: 'Purpose', ph: 'For drinks, cup-stacking game…' },
-      { k: 'Soror', label: 'Who Is Bringing It', type: 'soror', group: true }
+      { k: '', label: 'Who Is Bringing It', type: '', group: true }
     ],
-    cols: [{ k: 'Item', w: '1.8fr', primary: true }, { k: 'Purpose', w: '2fr' }, { k: 'Soror', w: '1fr' }]
+    cols: [{ k: 'Item', w: '1.8fr', primary: true }, { k: 'Purpose', w: '2fr' }, { k: '', w: '1fr' }]
   },
   lodging: {
     tab: 'LodgingOptions', noun: 'Option', organizer: true,
@@ -459,12 +459,12 @@ const BLOCKS = {
     tab: 'Rooms', noun: 'Room', organizer: true,
     fields: [
       { k: 'Room', label: 'Room / Villa', req: true },
-      { k: 'Sorors', label: 'Who Is Staying', full: true, ph: 'e.g. Stacey, Gabby, Sonia' }
+      { k: 's', label: 'Who Is Staying', full: true, ph: 'e.g. Stacey, Gabby, Sonia' }
     ],
-    cols: [{ k: 'Room', w: '1fr', primary: true }, { k: 'Sorors', w: '3fr' }]
+    cols: [{ k: 'Room', w: '1fr', primary: true }, { k: 's', w: '3fr' }]
   },
   attendance: {
-    tab: 'Attendance', fixed: 'roster', own: 'Soror',
+    tab: 'Attendance', fixed: 'roster', own: '',
     show: isComing, emptyText: () => 'No one has responded Attending or Maybe yet.',
     fields: [
       { k: 'Status', label: 'RSVP', type: 'select', options: RSVP },
@@ -472,10 +472,10 @@ const BLOCKS = {
       { k: 'ShirtU', label: 'T-Shirt (Unisex)', type: 'select', options: SIZES },
       { k: 'Notes', label: 'Notes', full: true, ph: 'e.g. Arriving Saturday, skipping service day' }
     ],
-    cols: [{ k: 'Soror', w: '1.3fr', primary: true }, { k: 'Status', w: '1.1fr', badge: true }, { k: 'ShirtW', w: '.9fr', label: "Women's" }, { k: 'ShirtU', w: '.9fr', label: 'Unisex' }, { k: 'Notes', w: '2fr' }]
+    cols: [{ k: '', w: '1.3fr', primary: true }, { k: 'Status', w: '1.1fr', badge: true }, { k: 'ShirtW', w: '.9fr', label: "Women's" }, { k: 'ShirtU', w: '.9fr', label: 'Unisex' }, { k: 'Notes', w: '2fr' }]
   },
   travel: {
-    tab: 'Attendance', fixed: 'attending', own: 'Soror',
+    tab: 'Attendance', fixed: 'attending', own: '',
     fields: [
       { k: 'ArriveDay', label: 'Arrival Date', type: 'date' },
       { k: 'ArriveTime', label: 'Arrival Time', type: 'time' },
@@ -487,7 +487,7 @@ const BLOCKS = {
       { k: 'DepartDetails', label: 'Flight # / Details' }
     ],
     cols: [
-      { k: 'Soror', w: '1.2fr', primary: true },
+      { k: '', w: '1.2fr', primary: true },
       { k: 'Arrive', w: '2fr', label: 'Arriving', render: r => trip(r.ArriveDay, r.ArriveTime, r.ArriveMode, r.ArriveDetails) },
       { k: 'Depart', w: '2fr', label: 'Departing', render: r => trip(r.DepartDay, r.DepartTime, r.DepartMode, r.DepartDetails) }
     ]
@@ -507,9 +507,9 @@ const BLOCKS = {
     fields: [
       { k: 'Category', label: 'Delta or Personal', type: 'select', options: ['Delta', 'Personal'], req: true },
       { k: 'Scope', label: 'For', type: 'select', options: ['Individual', 'Line'] },
-      { k: 'Soror', label: 'Soror', type: 'sororAll' },
+      { k: '', label: '', type: 'All' },
       { k: 'Type', label: 'Type', type: 'select', options: ['Award', 'Committee', 'Board', 'Office', 'Degree', 'Promotion', 'New Role', 'Certification', 'Milestone', 'Other'] },
-      { k: 'Title', label: 'Achievement', req: true, full: true, ph: 'e.g. Soror of the Year, Master’s degree, Social Action Committee' },
+      { k: 'Title', label: 'Achievement', req: true, full: true, ph: 'e.g.  of the Year, Master’s degree, Social Action Committee' },
       { k: 'Level', label: 'Level or Organization', ph: 'Chapter, Regional, National, a school or employer' },
       { k: 'Role', label: 'Role', ph: 'Chair, Co-Chair, Member…' },
       { k: 'Date', label: 'Month (One-Time Achievements)', type: 'month' },
@@ -851,7 +851,7 @@ function sectionHTML(sec, s) {
       break;
     }
     case 'coming':
-      body = head('Everyone who has responded Attending or Maybe, with T-shirt sizes. Each soror updates her own RSVP.')
+      body = head('Everyone who has responded Attending or Maybe.')
         + myRsvpHTML()
         + listBlock('attendance')
         + memorialHTML()
