@@ -267,6 +267,7 @@
 
   /* Requests */
   .req-row { display: flex; justify-content: flex-end; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .my-rsvp { display: flex; justify-content: space-between; align-items: center; gap: 12px 18px; flex-wrap: wrap; margin: 0 0 22px; padding: 14px 18px; border: 1px solid var(--line); border-left: 3px solid var(--crimson); }
   .req-row .link-btn { color: var(--crimson); }
 
   /* Donation goals */
@@ -464,6 +465,7 @@ const BLOCKS = {
   },
   attendance: {
     tab: 'Attendance', fixed: 'roster', own: 'Soror',
+    show: isComing, emptyText: () => 'No one has responded Attending or Maybe yet.',
     fields: [
       { k: 'Status', label: 'RSVP', type: 'select', options: RSVP },
       { k: 'ShirtW', label: "T-Shirt (Women's)", type: 'select', options: SIZES },
@@ -625,6 +627,15 @@ function memorialRoster() { return state.roster.filter(remembered); }
 function sororInfo(name) { return state.roster.find(r => r.Name === name) || {}; }
 function lineNum(name) { const n = parseInt(sororInfo(name).LineNumber, 10); return isNaN(n) ? 999 : n; }
 function lineLabel(p) { return [p.LineNumber ? '#' + p.LineNumber : '', p.LineName].filter(Boolean).join(' · '); }
+function isComing(r) { return r.Status === 'Attending' || r.Status === 'Maybe'; }
+// Who's Coming lists only Attending and Maybe, so a soror who isn't listed gets her own RSVP prompt here.
+function myRsvpHTML() {
+  const r = blockRows('attendance').find(x => x.Soror === state.me);
+  if (!r || r.__ro || isComing(r)) return '';
+  const ek = `attendance:${r.id}`;
+  if (state.edits[ek]) return editorHTML(ek, BLOCKS.attendance.fields, state.edits[ek], 'Your RSVP', false);
+  return `<div class="my-rsvp"><span>${r.Status ? `Your RSVP is <b>${esc(r.Status)}</b>.` : `Soror ${esc(state.me)}, you haven’t responded yet.`}</span><button class="btn sm" data-act="edit" data-b="attendance" data-id="${esc(r.id)}">${r.Status ? 'Change RSVP' : 'RSVP'}</button></div>`;
+}
 function memorialHTML() {
   const m = memorialRoster(); if (!m.length) return '';
   return `<div class="memoriam"><div class="eyebrow">In Memory Of</div>${m.map(r => `<div class="mem-name">Soror ${esc(r.FullName || r.Name)}</div>${lineLabel(r) ? `<div class="mem-line">${esc(lineLabel(r))}</div>` : ''}`).join('')}</div>`;
@@ -840,7 +851,8 @@ function sectionHTML(sec, s) {
       break;
     }
     case 'coming':
-      body = head('RSVPs and T-shirt sizes for everyone on the line. Each soror updates her own row.')
+      body = head('Everyone who has responded Attending or Maybe, with T-shirt sizes. Each soror updates her own RSVP.')
+        + myRsvpHTML()
         + listBlock('attendance')
         + memorialHTML()
         + `<details class="roster"><summary>Line Roster (${state.roster.length})</summary>${listBlock('roster')}${requestHTML('Line Roster')}</details>`;
@@ -1144,7 +1156,7 @@ function blockRows(name) {
     });
     list.sort((a, c) => (lineNum(a.Soror) - lineNum(c.Soror)) || a.Soror.localeCompare(c.Soror));
     list = list.map(r => Object.assign({}, r, { __line: lineLabel(sororInfo(r.Soror)) }));
-    if (b.fixed === 'attending') list = list.filter(r => r.Status === 'Attending' || r.Status === 'Maybe');
+    if (b.fixed === 'attending') list = list.filter(isComing);
     return list;
   }
   if (b.lineSort) rows.sort((a, c) => ((parseInt(a.LineNumber, 10) || 999) - (parseInt(c.LineNumber, 10) || 999)) || a.Name.localeCompare(c.Name));
@@ -1154,7 +1166,7 @@ function blockRows(name) {
 
 function listBlock(name) {
   const b = BLOCKS[name];
-  const rows = blockRows(name);
+  const rows = b.show ? blockRows(name).filter(b.show) : blockRows(name);
   const drafts = Object.keys(state.edits).filter(k => k.startsWith(name + ':') && state.edits[k].__new);
   let html = '';
 
